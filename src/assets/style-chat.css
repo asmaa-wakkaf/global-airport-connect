@@ -1,0 +1,298 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html, body, #root {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-height: 100vh !important;
+    background: linear-gradient(135deg, #152238 0%, #48669E 50%, #0d1424 100%);
+    color: #ffffff;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+.app-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100vw;
+    max-width: 100vw;
+}
+
+/* --- الهيدر العلوي الموحد --- */
+.web-header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(21, 34, 56, 0.85);
+    backdrop-filter: blur(15px);
+    padding: 18px clamp(22px, 5.5vw, 86px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+}
+
+.logo-area h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #a3b8e0;
+}
+
+.web-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.web-nav a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.web-nav a:hover, .web-nav a.active {
+    color: #ffffff;
+    font-weight: 600;
+    border-bottom: 2px solid #a3b8e0;
+    padding-bottom: 4px;
+}
+
+.user-profile {
+    background: rgba(72, 102, 158, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.user-profile:hover {
+    background: #48669E;
+    transform: translateY(-2px);
+}
+
+/* --- المحتوى الرئيسي لكارت الشات --- */
+.chat-main-container {
+    width: 100%;
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+    flex: 1;
+}
+
+.chat-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+/* الهيدر الخاص بالشات */
+.chat-header {
+    background: rgba(72, 102, 158, 0.3);
+    padding: 18px 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.bot-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.bot-avatar {
+    width: 45px;
+    height: 45px;
+    background: #48669E;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.bot-info h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.bot-status {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.75);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bot-status i {
+    color: #4cd137;
+    font-size: 0.6rem;
+}
+
+/* منطقة المحادثات والرسائل */
+.chat-messages {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.message {
+    display: flex;
+    width: 100%;
+}
+
+.msg-content {
+    max-width: 75%;
+    padding: 14px 18px;
+    border-radius: 18px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.bot-message {
+    justify-content: flex-start;
+}
+
+.bot-message .msg-content {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-top-left-radius: 4px;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-message .msg-content {
+    background: #48669E;
+    color: #ffffff;
+    border-top-right-radius: 4px;
+}
+
+/* منطقة إدخال النص */
+.chat-input-area {
+    padding: 18px 25px;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    gap: 12px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 12px 20px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.chat-input-area input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.chat-input-area input:focus {
+    border-color: #a3b8e0;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.chat-input-area button {
+    background: #48669E;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 0 22px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chat-input-area button:hover {
+    background: #5a7ab8;
+    transform: translateY(-2px);
+}
+
+/* --- الفوتر الموحد --- */
+.web-footer-expanded {
+    width: 100%;
+    background: rgba(13, 20, 36, 0.95);
+    backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 50px clamp(24px, 6vw, 90px) 20px clamp(24px, 6vw, 90px);
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1240px;
+    margin: 0 auto 30px auto;
+}
+
+.footer-col h3, .footer-col h4 {
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #a3b8e0;
+}
+
+.footer-col p {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+}
+
+.footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-col ul li a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
