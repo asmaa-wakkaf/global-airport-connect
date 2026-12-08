@@ -6,110 +6,134 @@ export default function Login() {
     const location = useLocation();
     const navigate = useNavigate();
 
-    const [loginType, setLoginType] = useState('traveler'); // traveler, insurance, fuel
+    const [selectedRole, setSelectedRole] = useState('traveler'); // 'traveler' | 'provider'
+    const [showRoleModal, setShowRoleModal] = useState(true);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [identifier, setIdentifier] = useState('');
     const [showPassword, setShowPassword] = useState(false);
 
     useEffect(() => {
         const params = new URLSearchParams(location.search);
-        if (params.get('role') === 'fuel') {
-            setLoginType('fuel');
+        const roleParam = params.get('role');
+        if (roleParam === 'provider' || roleParam === 'insurance') {
+            setSelectedRole('provider');
+            setShowRoleModal(false);
+        } else if (roleParam === 'traveler') {
+            setSelectedRole('traveler');
+            setShowRoleModal(false);
+        } else {
+            setShowRoleModal(true);
         }
     }, [location]);
 
+    const handleChooseRole = (role) => {
+        setSelectedRole(role);
+        setShowRoleModal(false);
+    };
+
+    const redirectAfterAuth = (role) => {
+        if (role === 'provider') {
+            navigate('/provider');
+        } else {
+            navigate('/home');
+        }
+    };
+
     const handleLogin = (e) => {
         e.preventDefault();
-        if (loginType === 'fuel') {
-            console.log("Fuel Station Login with:", { email, identifier });
-        } else {
-            console.log("Login with:", { email, password });
-        }
-        navigate('/home'); // التوجيه الفوري لصفحة المسافر/الخدمات الداخلية
+        console.log('Login submitted:', { role: selectedRole, email, password });
+        redirectAfterAuth(selectedRole);
     };
 
     const handleGoogleLogin = () => {
-        console.log("Continue with Google clicked");
-        navigate('/home');
+        console.log('Continue with Google:', { role: selectedRole });
+        redirectAfterAuth(selectedRole);
     };
 
     return (
         <div className="login-body">
+            {showRoleModal && (
+                <div className="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-role-title">
+                    <div className="auth-modal-card">
+                        <h3 id="login-role-title">Choose Account Role</h3>
+                        <p>Select how you want to sign in to Global Airport Connect</p>
+
+                        <div className="role-modal-options">
+                            <button
+                                type="button"
+                                className={`role-option-btn ${selectedRole === 'traveler' ? 'is-active' : ''}`}
+                                onClick={() => handleChooseRole('traveler')}
+                            >
+                                <span className="role-option-icon">✈️</span>
+                                <strong>Traveler</strong>
+                                <small>Flights, map, dining, baggage & wallet</small>
+                            </button>
+
+                            <button
+                                type="button"
+                                className={`role-option-btn ${selectedRole === 'provider' ? 'is-active' : ''}`}
+                                onClick={() => handleChooseRole('provider')}
+                            >
+                                <span className="role-option-icon">🏪</span>
+                                <strong>Service Provider</strong>
+                                <small>Manage services, menus, orders & updates</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             <div className="login-container">
                 <div className="login-card">
                     <div className="login-header">
-                        <h2>Login</h2>
+                        <div className="auth-top-bar">
+                            <h2>Login</h2>
+                            <button
+                                type="button"
+                                className="change-role-link"
+                                onClick={() => setShowRoleModal(true)}
+                            >
+                                {selectedRole === 'provider' ? '🏪 Service Provider' : '✈️ Traveler'} • Change
+                            </button>
+                        </div>
                         <p className="role-subtitle">
-                            {loginType === 'fuel' ? 'Fuel Station Verification Portal' : 'Welcome back to Global Airport Connect'}
+                            {selectedRole === 'provider'
+                                ? 'Service Provider Portal • Global Airport Connect'
+                                : 'Traveler Account • Global Airport Connect'}
                         </p>
-                    </div>
-
-                    <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
-                        <button 
-                            type="button"
-                            onClick={() => setLoginType('traveler')}
-                            style={{
-                                flex: 1, padding: '8px', borderRadius: '10px', border: '1px solid #ced6e0',
-                                background: loginType !== 'fuel' ? '#48669E' : '#f8f9fa',
-                                color: loginType !== 'fuel' ? '#fff' : '#233455',
-                                fontWeight: '600', fontSize: '0.8rem', cursor: 'pointer'
-                            }}
-                        >
-                            Passenger / Insurance
-                        </button>
-                        <button 
-                            type="button"
-                            onClick={() => setLoginType('fuel')}
-                            style={{
-                                flex: 1, padding: '8px', borderRadius: '10px', border: '1px solid #ced6e0',
-                                background: loginType === 'fuel' ? '#48669E' : '#f8f9fa',
-                                color: loginType === 'fuel' ? '#fff' : '#233455',
-                                fontWeight: '600', fontSize: '0.8rem', cursor: 'pointer'
-                            }}
-                        >
-                            ⛽ Fuel Station
-                        </button>
                     </div>
 
                     <form onSubmit={handleLogin}>
                         <div className="input-group">
                             <span className="icon">✉️</span>
-                            <input 
-                                type="email" 
-                                placeholder={loginType === 'fuel' ? "Enter Station Email" : "Enter Your Email"} 
+                            <input
+                                type="email"
+                                placeholder="Enter Your Email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                required 
+                                required
                             />
                         </div>
 
-                        {loginType === 'fuel' ? (
-                            <div className="input-group">
-                                <span className="icon">🆔</span>
-                                <input 
-                                    type="text" 
-                                    placeholder="Enter Station Identifier (ID)" 
-                                    value={identifier}
-                                    onChange={(e) => setIdentifier(e.target.value)}
-                                    required 
-                                />
-                            </div>
-                        ) : (
-                            <div className="input-group password-group">
-                                <span className="icon">🔒</span>
-                                <input 
-                                    type={showPassword ? "text" : "password"} 
-                                    placeholder="Enter Your Password" 
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    required 
-                                />
-                                <span className="toggle-password" onClick={() => setShowPassword(!showPassword)}>
-                                    {showPassword ? "👁️" : "👁️‍🗨️"}
-                                </span>
-                            </div>
-                        )}
+                        <div className="input-group password-group">
+                            <span className="icon">🔒</span>
+                            <input
+                                type={showPassword ? 'text' : 'password'}
+                                placeholder="Enter Your Password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
+                            <span
+                                className="toggle-password"
+                                onClick={() => setShowPassword(!showPassword)}
+                                role="button"
+                                tabIndex={0}
+                                aria-label="Toggle password visibility"
+                            >
+                                {showPassword ? '👁️' : '👁️‍🗨️'}
+                            </span>
+                        </div>
 
                         <button type="submit" className="login-btn">
                             Login
@@ -117,19 +141,19 @@ export default function Login() {
                     </form>
 
                     <div className="login-footer">
-                        <p>Don't have an account? <Link to="/signup">Sign Up</Link></p>
+                        <p>
+                            Don't have an account?{' '}
+                            <Link to={`/signup?role=${selectedRole}`}>Sign Up</Link>
+                        </p>
                     </div>
 
-                    {loginType !== 'fuel' && (
-                        <>
-                            <div className="divider">
-                                <span>OR</span>
-                            </div>
-                            <button type="button" className="social-btn google-btn" onClick={handleGoogleLogin}>
-                                <i className="fa-brands fa-google"></i> Continue with Google
-                            </button>
-                        </>
-                    )}
+                    <div className="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <button type="button" className="social-btn google-btn" onClick={handleGoogleLogin}>
+                        <i className="fa-brands fa-google"></i> Continue with Google
+                    </button>
                 </div>
             </div>
         </div>

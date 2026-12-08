@@ -4,11 +4,10 @@
   --ac-blue: #48669E;
   --ac-navy: #152238;
   --ac-deep: #0d1424;
-  --ac-gold: #a3b8e0;
-  --ac-bg: #121c2e;
+  --ac-accent: #a3b8e0;
   --ac-ink: #ffffff;
-  --ac-muted: rgba(255, 255, 255, 0.75);
-  
+  --ac-muted: rgba(255, 255, 255, 0.76);
+
   position: relative;
   width: 100vw;
   max-width: 100vw;
@@ -17,33 +16,45 @@
   margin-right: calc(50% - 50vw);
   padding: 0;
   overflow-x: hidden;
-  background: linear-gradient(135deg, #152238 0%, #48669E 50%, #0d1424 100%);
+  background: linear-gradient(135deg, #152238 0%, #1d2f4f 50%, #0d1424 100%);
   color: var(--ac-ink);
   font-family: 'DM Sans', 'Cairo', sans-serif;
   isolation: isolate;
 }
 
-.ac-landing, .ac-landing * { box-sizing: border-box; }
-.ac-landing * { text-shadow: none; }
-.ac-landing a { text-decoration: none; }
-.ac-landing button { font-family: inherit; }
+.ac-landing,
+.ac-landing * {
+  box-sizing: border-box;
+}
 
-/* الهيدر المتناسق مع ألوان مشروعنا */
+.ac-landing * {
+  text-shadow: none;
+}
+
+.ac-landing a {
+  text-decoration: none;
+}
+
+.ac-landing button {
+  font-family: inherit;
+}
+
+/* Header */
 .ac-landing .ac-header {
-  height: 82px;
+  min-height: 82px;
   width: 100%;
-  padding: 0 clamp(22px, 5.5vw, 86px);
+  padding: 10px clamp(18px, 4.5vw, 72px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  background: rgba(21, 34, 56, 0.9);
+  gap: 18px;
+  background: rgba(21, 34, 56, 0.92);
   backdrop-filter: blur(15px);
   position: sticky;
   top: 0;
   z-index: 50;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 5px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 5px 24px rgba(0, 0, 0, 0.25);
 }
 
 .ac-landing .ac-brand {
@@ -59,53 +70,59 @@
   height: 43px;
   display: grid;
   place-items: center;
-  position: relative;
   border: 2px solid #a3b8e0;
   border-radius: 14px;
   color: #a3b8e0;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 800;
-  line-height: 1;
-  background: rgba(72, 102, 158, 0.2);
+  background: rgba(72, 102, 158, 0.25);
 }
 
 .ac-landing .ac-brand-copy {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .ac-landing .ac-brand-copy strong {
-  font: 800 18px Manrope, sans-serif;
+  font: 800 17px Manrope, 'Cairo', sans-serif;
   color: #ffffff;
 }
 
-.ac-landing .ac-brand-copy small {
-  margin-top: 5px;
+.ac-landing .ac-brand-copy em {
+  font-style: normal;
   color: #a3b8e0;
-  font-size: 9px;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
+}
+
+.ac-landing .ac-brand-copy small {
+  margin-top: 4px;
+  color: #a3b8e0;
+  font-size: 10px;
+  letter-spacing: 0.6px;
 }
 
 .ac-landing .ac-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(14px, 2.2vw, 34px);
+  gap: clamp(12px, 1.8vw, 28px);
 }
 
-.ac-landing .ac-nav a, .ac-landing .ac-nav button {
+.ac-landing .ac-nav a,
+.ac-landing .ac-nav button {
   border: 0;
-  padding: 9px 0;
+  padding: 8px 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
   font: 600 13px 'DM Sans', 'Cairo', sans-serif;
   cursor: pointer;
-  transition: color 0.3s;
+  transition: color 0.25s ease;
+  white-space: nowrap;
 }
 
-.ac-landing .ac-nav a:hover, .ac-landing .ac-nav button:hover, .ac-landing .ac-nav .is-active {
+.ac-landing .ac-nav a:hover,
+.ac-landing .ac-nav button:hover,
+.ac-landing .ac-nav .is-active {
   color: #ffffff;
 }
 
@@ -113,7 +130,7 @@
   position: relative;
 }
 
-.ac-landing .ac-nav .is-active:after {
+.ac-landing .ac-nav .is-active::after {
   content: '';
   position: absolute;
   left: 0;
@@ -126,20 +143,58 @@
 .ac-landing .ac-header-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ac-landing .ac-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(163, 184, 224, 0.28);
+  background: rgba(72, 102, 158, 0.16);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.ac-landing .ac-icon-btn:hover {
+  background: rgba(72, 102, 158, 0.35);
+  border-color: #a3b8e0;
+  transform: translateY(-1px);
+}
+
+.ac-landing .ac-dot-badge {
+  font-style: normal;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #48669E;
+  border: 1px solid #a3b8e0;
+  color: #ffffff;
+  font-size: 10px;
+  display: inline-grid;
+  place-items: center;
 }
 
 .ac-landing .ac-btn {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   border-radius: 999px;
-  padding: 10px 20px;
+  padding: 10px 18px;
   font: 700 13px 'DM Sans', 'Cairo', sans-serif;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform .2s, box-shadow .2s, background .2s;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
   white-space: nowrap;
 }
 
@@ -160,8 +215,8 @@
 .ac-landing .ac-btn-primary {
   background: #48669E;
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 8px 20px rgba(72, 102, 158, 0.4);
+  border: 1px solid rgba(163, 184, 224, 0.45);
+  box-shadow: 0 8px 20px rgba(72, 102, 158, 0.35);
 }
 
 .ac-landing .ac-btn-primary:hover {
@@ -169,9 +224,9 @@
 }
 
 .ac-landing .ac-btn-gold {
-  color: #ffffff;
-  background: #48669E;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #152238;
+  background: #a3b8e0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .ac-landing .ac-btn-glass {
@@ -180,25 +235,16 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
-.ac-landing .ac-lang-switch {
-  display: inline-flex;
-  gap: 7px;
-  align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 8px 14px;
-  border-radius: 20px;
+
+
+.ac-landing .ac-menu-toggle {
+  display: none;
 }
 
-.ac-landing .ac-menu-toggle { display: none; }
-
-/* قسم الـ Hero والـ Slider */
+/* Hero */
 .ac-landing .ac-hero {
-  min-height: 570px;
-  height: min(640px, calc(100vh - 82px));
+  min-height: 550px;
+  height: min(620px, calc(100vh - 82px));
   position: relative;
   display: flex;
   align-items: center;
@@ -206,7 +252,8 @@
   background: #152238;
 }
 
-.ac-landing .ac-hero-slides, .ac-landing .ac-hero-overlay {
+.ac-landing .ac-hero-slides,
+.ac-landing .ac-hero-overlay {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -228,30 +275,34 @@
 
 .ac-landing .ac-hero-overlay {
   z-index: -1;
-  background: linear-gradient(90deg, rgba(21, 34, 56, 0.92) 0%, rgba(35, 52, 85, 0.78) 45%, rgba(72, 102, 158, 0.35) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(13, 20, 36, 0.94) 0%,
+    rgba(21, 34, 56, 0.82) 50%,
+    rgba(72, 102, 158, 0.38) 100%
+  );
 }
 
 .ac-landing .ac-hero-content {
-  width: min(720px, 70%);
-  margin-inline-start: clamp(28px, 6.2vw, 100px);
-  padding: 50px 0;
+  width: min(760px, 88%);
+  margin-inline-start: clamp(24px, 6vw, 96px);
+  padding: 46px 0;
   color: #ffffff;
 }
 
 .ac-landing .ac-eyebrow {
   display: inline-block;
-  color: #a3b8e0;
+  color: #a3b8e0 !important;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 .ac-landing .ac-hero h1 {
-  margin: 15px 0;
+  margin: 14px 0;
   color: #ffffff !important;
-  font: 800 clamp(32px, 4.5vw, 58px) / 1.15 Manrope, 'Cairo', sans-serif;
-  letter-spacing: -1px;
+  font: 800 clamp(30px, 4.4vw, 54px) / 1.18 Manrope, 'Cairo', sans-serif;
 }
 
 .ac-landing .ac-hero h1 span {
@@ -259,9 +310,9 @@
 }
 
 .ac-landing .ac-hero-content p {
-  max-width: 560px;
+  max-width: 600px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.85) !important;
+  color: rgba(255, 255, 255, 0.86) !important;
   font-size: 15px;
   line-height: 1.8;
 }
@@ -269,14 +320,14 @@
 .ac-landing .ac-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 25px;
+  gap: 12px;
+  margin-top: 24px;
 }
 
 .ac-landing .ac-slide-dots {
   position: absolute;
-  inset-inline-start: clamp(28px, 6.2vw, 100px);
-  bottom: 28px;
+  inset-inline-start: clamp(24px, 6vw, 96px);
+  bottom: 26px;
   display: flex;
   gap: 8px;
 }
@@ -298,41 +349,37 @@
 
 .ac-landing .ac-hero-note {
   position: absolute;
-  inset-inline-end: 5.5%;
-  bottom: 30px;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 9px;
-  letter-spacing: 1.5px;
+  inset-inline-end: 5%;
+  bottom: 28px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+  letter-spacing: 1.2px;
 }
 
 .ac-landing .ac-hero-note span {
   display: inline-block;
-  width: 23px;
+  width: 22px;
   height: 1px;
   margin: 0 8px 3px;
   background: #a3b8e0;
 }
 
-/* الأقسام العامة */
+/* Sections */
 .ac-landing .ac-section {
   width: 100%;
-  padding: 80px clamp(24px, 6vw, 90px);
+  padding: 76px clamp(22px, 6vw, 90px);
 }
 
 .ac-landing .ac-section-heading {
   max-width: 780px;
-  margin: 0 auto 40px;
+  margin: 0 auto 42px;
   text-align: center;
-}
-
-.ac-landing .ac-section-heading .ac-eyebrow {
-  color: #a3b8e0 !important;
 }
 
 .ac-landing .ac-section-heading h2 {
   margin: 10px 0;
   color: #ffffff !important;
-  font: 800 clamp(26px, 3vw, 38px) / 1.25 Manrope, 'Cairo', sans-serif;
+  font: 800 clamp(25px, 3vw, 36px) / 1.25 Manrope, 'Cairo', sans-serif;
 }
 
 .ac-landing .ac-section-heading h2 span {
@@ -342,94 +389,60 @@
 .ac-landing .ac-section-heading p {
   margin: 0 auto;
   max-width: 660px;
-  color: rgba(255, 255, 255, 0.75) !important;
+  color: rgba(255, 255, 255, 0.76) !important;
   font-size: 14px;
   line-height: 1.8;
 }
 
-/* بطاقات الأدوار والخدمات */
-.ac-landing .ac-role-grid {
+/* Core Services Grid */
+.ac-landing .ac-feature-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
+  gap: 22px;
   max-width: 1240px;
-  margin: auto;
+  margin: 0 auto;
 }
 
-.ac-landing .ac-role-card {
-  position: relative;
-  min-height: 330px;
-  padding: 30px;
-  overflow: hidden;
+.ac-landing .ac-feature-card {
+  padding: 26px;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(163, 184, 224, 0.18);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(12px);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease;
-}
-
-.ac-landing .ac-role-card:hover {
-  transform: translateY(-5px);
-}
-
-.ac-landing .ac-role-card-top {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-.ac-landing .ac-role-icon {
-  width: 50px;
-  height: 50px;
+.ac-landing .ac-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #a3b8e0;
+}
+
+.ac-landing .ac-feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
   display: grid;
   place-items: center;
-  border-radius: 14px;
-  color: #ffffff;
-  font-size: 22px;
-  background: linear-gradient(135deg, #48669E, #152238);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.ac-landing .ac-card-arrow {
-  color: #a3b8e0;
   font-size: 20px;
+  background: linear-gradient(135deg, #48669E, #152238);
+  border: 1px solid rgba(163, 184, 224, 0.3);
 }
 
-.ac-landing .ac-role-card h3 {
-  margin: 0 0 10px;
-  color: #ffffff !important;
-  font: 800 18px Manrope, 'Cairo', sans-serif;
+.ac-landing .ac-feature-card h3 {
+  margin: 4px 0 0;
+  font: 800 17px Manrope, 'Cairo', sans-serif;
+  color: #ffffff;
 }
 
-.ac-landing .ac-role-card > p {
-  min-height: 45px;
-  margin: 0 0 15px;
-  color: rgba(255, 255, 255, 0.75) !important;
+.ac-landing .ac-feature-card p {
+  margin: 0 0 8px;
   font-size: 13px;
   line-height: 1.7;
-}
-
-.ac-landing .ac-role-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 20px;
-  display: grid;
-  gap: 8px;
-}
-
-.ac-landing .ac-role-card li {
-  color: rgba(255, 255, 255, 0.85) !important;
-  font-size: 12px;
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-
-.ac-landing .ac-role-card li span {
-  color: #a3b8e0 !important;
-  font-weight: 800;
+  color: rgba(255, 255, 255, 0.76);
+  flex: 1;
 }
 
 .ac-landing .ac-text-link {
@@ -439,230 +452,447 @@
   background: transparent;
   font: 800 12px 'DM Sans', 'Cairo', sans-serif;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-/* قسم كيف تعمل المنصة */
+/* Two Roles Grid */
+.ac-landing .ac-roles-section {
+  background: rgba(13, 20, 36, 0.35);
+}
+
+.ac-landing .ac-role-grid.two-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.ac-landing .ac-role-card {
+  position: relative;
+  min-height: 360px;
+  padding: 32px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(163, 184, 224, 0.25);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.ac-landing .ac-role-card:hover {
+  transform: translateY(-5px);
+  border-color: #a3b8e0;
+}
+
+.ac-landing .ac-role-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 20, 36, 0.52) 0%, rgba(13, 20, 36, 0.94) 80%);
+  z-index: 1;
+}
+
+.ac-landing .ac-role-card-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ac-landing .ac-role-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.ac-landing .ac-role-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 22px;
+  background: linear-gradient(135deg, #48669E, #152238);
+  border: 1px solid rgba(163, 184, 224, 0.35);
+}
+
+.ac-landing .ac-role-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #a3b8e0;
+  background: rgba(21, 34, 56, 0.78);
+  border: 1px solid rgba(163, 184, 224, 0.3);
+}
+
+.ac-landing .ac-role-card h3 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font: 800 20px Manrope, 'Cairo', sans-serif;
+}
+
+.ac-landing .ac-role-card p {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ac-landing .ac-role-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ac-landing .ac-role-card li {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12.5px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.ac-landing .ac-role-card li span {
+  color: #a3b8e0;
+  font-weight: 800;
+}
+
+/* How It Works */
 .ac-landing .ac-how {
-  background: rgba(13, 20, 36, 0.4);
+  background: rgba(13, 20, 36, 0.5);
 }
 
 .ac-landing .ac-steps {
-  max-width: 1050px;
+  max-width: 1060px;
   margin: auto;
   display: grid;
-  grid-template-columns: 1fr 50px 1fr 50px 1fr;
+  grid-template-columns: 1fr 48px 1fr 48px 1fr;
   align-items: center;
 }
 
 .ac-landing .ac-step {
   position: relative;
   text-align: center;
-  padding: 10px 15px;
+  padding: 14px;
 }
 
 .ac-landing .ac-step-number {
   position: absolute;
-  top: 0;
-  inset-inline-start: 18%;
-  color: rgba(255, 255, 255, 0.3) !important;
+  top: 4px;
+  inset-inline-start: 16%;
+  color: rgba(163, 184, 224, 0.45);
   font: 800 12px Manrope, sans-serif;
 }
 
 .ac-landing .ac-step-icon {
-  width: 70px;
-  height: 70px;
-  margin: 0 auto 15px;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #ffffff !important;
-  font-size: 26px;
+  font-size: 24px;
   background: linear-gradient(135deg, #48669E, #152238);
-  border: 4px solid rgba(255, 255, 255, 0.15);
+  border: 3px solid rgba(163, 184, 224, 0.3);
 }
 
 .ac-landing .ac-step h3 {
-  color: #ffffff !important;
+  color: #ffffff;
   font: 800 15px Manrope, 'Cairo', sans-serif;
   margin: 0 0 8px;
 }
 
 .ac-landing .ac-step p {
-  color: rgba(255, 255, 255, 0.75) !important;
-  font-size: 12px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 12.5px;
   line-height: 1.7;
-  max-width: 210px;
+  max-width: 230px;
   margin: auto;
 }
 
 .ac-landing .ac-step-connector {
-  color: #a3b8e0 !important;
-  font-size: 26px;
+  color: #a3b8e0;
+  font-size: 24px;
   text-align: center;
-  margin-top: -35px;
 }
 
-/* قسم المساعد الذكي AI */
+/* Map Showcase */
+.ac-landing .ac-map-showcase {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 36px;
+  border-radius: 24px;
+  border: 1px solid rgba(163, 184, 224, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.ac-landing .ac-map-copy h2 {
+  margin: 10px 0 12px;
+  font: 800 clamp(24px, 2.8vw, 34px) / 1.25 Manrope, 'Cairo', sans-serif;
+}
+
+.ac-landing .ac-map-copy h2 span {
+  color: #a3b8e0;
+}
+
+.ac-landing .ac-map-copy p {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ac-landing .ac-map-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.ac-landing .ac-tag-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #a3b8e0;
+  background: rgba(72, 102, 158, 0.22);
+  border: 1px solid rgba(163, 184, 224, 0.25);
+}
+
+.ac-landing .ac-map-box {
+  position: relative;
+  min-height: 230px;
+  border-radius: 18px;
+  background: radial-gradient(circle at top right, rgba(163, 184, 224, 0.22), transparent 60%),
+    rgba(13, 20, 36, 0.85);
+  border: 1px dashed rgba(163, 184, 224, 0.35);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 20px;
+}
+
+.ac-landing .ac-map-pin {
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(72, 102, 158, 0.24);
+  border: 1px solid rgba(163, 184, 224, 0.3);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Provider Banner */
+.ac-landing .ac-provider-banner {
+  margin: 0 clamp(22px, 6vw, 90px) 64px;
+  padding: 36px clamp(24px, 4.5vw, 54px);
+  border-radius: 24px;
+  border: 1px solid rgba(163, 184, 224, 0.25);
+  background: linear-gradient(120deg, rgba(72, 102, 158, 0.28), rgba(13, 20, 36, 0.88));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.ac-landing .ac-provider-banner-copy {
+  max-width: 620px;
+}
+
+.ac-landing .ac-provider-banner-copy h2 {
+  margin: 10px 0;
+  font: 800 clamp(22px, 2.7vw, 32px) / 1.25 Manrope, 'Cairo', sans-serif;
+}
+
+.ac-landing .ac-provider-banner-copy h2 span {
+  color: #a3b8e0;
+}
+
+.ac-landing .ac-provider-banner-copy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.ac-landing .ac-provider-highlights {
+  display: grid;
+  gap: 14px;
+  min-width: 260px;
+}
+
+.ac-landing .ac-mini-stat {
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: rgba(13, 20, 36, 0.72);
+  border: 1px solid rgba(163, 184, 224, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ac-landing .ac-mini-stat strong {
+  color: #a3b8e0;
+  font-size: 14px;
+}
+
+.ac-landing .ac-mini-stat span {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+}
+
+/* AI Banner */
 .ac-landing .ac-ai-banner {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 40px;
-  margin: 0 clamp(24px, 6vw, 90px) 70px;
-  padding: 35px clamp(25px, 5vw, 60px);
-  min-height: 250px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  gap: 36px;
+  margin: 0 clamp(22px, 6vw, 90px) 70px;
+  padding: 34px clamp(24px, 5vw, 56px);
+  min-height: 240px;
+  border: 1px solid rgba(163, 184, 224, 0.22);
   border-radius: 24px;
-  overflow: hidden;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(15px);
-  box-shadow: 0 15px 38px rgba(0, 0, 0, 0.25);
 }
 
 .ac-landing .ac-ai-art {
-  width: 200px;
-  height: 170px;
-  flex: 0 0 200px;
+  width: 190px;
+  height: 160px;
+  flex: 0 0 190px;
   position: relative;
   display: grid;
   place-items: center;
 }
 
 .ac-landing .ac-ai-robot {
-  width: 110px;
-  height: 110px;
+  width: 104px;
+  height: 104px;
   display: grid;
   place-items: center;
-  border-radius: 32px;
+  border-radius: 30px;
   background: linear-gradient(135deg, #48669E, #152238);
-  color: #a3b8e0 !important;
-  font-size: 45px;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-  border: 4px solid rgba(255, 255, 255, 0.2);
+  font-size: 42px;
+  border: 3px solid rgba(163, 184, 224, 0.35);
 }
 
 .ac-landing .ac-ai-orbit {
   position: absolute;
-  top: 5px;
+  top: 4px;
   inset-inline-start: 10px;
   color: #a3b8e0;
-  font-size: 22px;
+  font-size: 20px;
 }
 
 .ac-landing .ac-ai-bubble {
   position: absolute;
-  inset-inline-end: -5px;
-  bottom: 12px;
+  inset-inline-end: -10px;
+  bottom: 8px;
   padding: 8px 12px;
   border-radius: 12px;
-  color: #152238 !important;
+  color: #152238;
   background: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
-  white-space: nowrap;
+  max-width: 170px;
 }
 
 .ac-landing .ac-ai-copy {
-  position: relative;
-  z-index: 1;
   max-width: 580px;
 }
 
 .ac-landing .ac-ai-copy h2 {
   margin: 10px 0;
-  color: #ffffff !important;
   font: 800 clamp(22px, 2.6vw, 32px) / 1.25 Manrope, 'Cairo', sans-serif;
 }
 
 .ac-landing .ac-ai-copy h2 span {
-  color: #a3b8e0 !important;
+  color: #a3b8e0;
 }
 
 .ac-landing .ac-ai-copy p {
-  max-width: 540px;
   margin: 0 0 20px;
-  color: rgba(255, 255, 255, 0.75) !important;
-  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13.5px;
   line-height: 1.8;
 }
 
-/* مميزات المنصة */
-.ac-landing .ac-benefits {
-  padding-top: 10px;
-  padding-bottom: 70px;
+/* FAQ */
+.ac-landing .ac-faq-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
 }
 
-.ac-landing .ac-benefit-grid {
-  max-width: 1240px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+.ac-landing .ac-faq-item {
+  border-radius: 16px;
+  border: 1px solid rgba(163, 184, 224, 0.2);
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: 25px 15px;
+  overflow: hidden;
 }
 
-.ac-landing .ac-benefit-grid > div {
-  text-align: center;
-  padding: 8px 15px;
-  border-inline-end: 1px solid rgba(255, 255, 255, 0.1);
+.ac-landing .ac-faq-question {
+  width: 100%;
+  padding: 18px 22px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  text-align: start;
+  cursor: pointer;
 }
 
-.ac-landing .ac-benefit-grid > div:last-child { border: 0; }
-
-.ac-landing .ac-benefit-grid > div > span {
-  width: 44px;
-  height: 44px;
-  margin: 0 auto 12px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: #ffffff !important;
-  background: #48669E;
-  font-size: 20px;
-}
-
-.ac-landing .ac-benefit-grid h3 {
-  margin: 0 0 6px;
-  color: #ffffff !important;
-  font: 800 13px Manrope, 'Cairo', sans-serif;
-}
-
-.ac-landing .ac-benefit-grid p {
+.ac-landing .ac-faq-answer {
   margin: 0;
-  color: rgba(255, 255, 255, 0.65) !important;
-  font-size: 11px;
-  line-height: 1.6;
+  padding: 0 22px 18px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.75;
 }
 
-/* الفوتر */
+/* Footer */
 .ac-landing .ac-footer {
-  padding: 50px clamp(24px, 6vw, 90px) 0;
+  padding: 50px clamp(22px, 6vw, 90px) 0;
   color: #fff;
-  background: rgba(13, 20, 36, 0.95);
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(13, 20, 36, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .ac-landing .ac-footer-main {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
-  gap: 40px;
+  gap: 36px;
   max-width: 1240px;
   margin: auto;
-  padding-bottom: 40px;
+  padding-bottom: 36px;
 }
 
-.ac-landing .ac-brand-footer .ac-brand-copy strong { color: #ffffff !important; }
-.ac-landing .ac-brand-footer .ac-brand-copy em { color: #a3b8e0 !important; }
-.ac-landing .ac-brand-footer .ac-brand-copy small { color: rgba(255, 255, 255, 0.6) !important; }
-
 .ac-landing .ac-footer-brand p {
-  max-width: 260px;
-  margin-top: 15px;
-  color: rgba(255, 255, 255, 0.7) !important;
-  font-size: 12px;
+  max-width: 280px;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
   line-height: 1.8;
 }
 
@@ -670,22 +900,23 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 11px;
 }
 
 .ac-landing .ac-footer-col h4 {
-  margin: 3px 0 7px;
-  color: #a3b8e0 !important;
+  margin: 0 0 6px;
+  color: #a3b8e0;
   font: 800 13px Manrope, 'Cairo', sans-serif;
 }
 
-.ac-landing .ac-footer-col a, .ac-landing .ac-footer-col span {
-  color: rgba(255, 255, 255, 0.75) !important;
-  font-size: 12px;
+.ac-landing .ac-footer-col a,
+.ac-landing .ac-footer-col span {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 12.5px;
 }
 
 .ac-landing .ac-footer-col a:hover {
-  color: #ffffff !important;
+  color: #ffffff;
 }
 
 .ac-landing .ac-footer-bottom {
@@ -695,17 +926,193 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   justify-content: space-between;
-  gap: 20px;
-  color: rgba(255, 255, 255, 0.6) !important;
-  font-size: 10px;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 11px;
 }
 
-.ac-landing.ac-ar { font-family: 'Cairo', 'DM Sans', sans-serif; }
+/* Modal for Guide, Notifications, Settings */
+.ac-landing .ac-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(8, 13, 24, 0.76);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
 
-/* الاستجابة للشاشات الصغيرة (Responsive & Hamburger Menu) */
-@media(max-width: 820px) {
-  .ac-landing .ac-header { height: 72px; padding-inline: 20px; }
-  
+.ac-landing .ac-modal-card {
+  width: min(600px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  background: #152238;
+  border: 1px solid rgba(163, 184, 224, 0.32);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  padding: 24px;
+}
+
+.ac-landing .ac-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ac-landing .ac-modal-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.ac-landing .ac-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.ac-landing .ac-modal-body {
+  padding: 18px 0;
+  display: grid;
+  gap: 14px;
+}
+
+.ac-landing .ac-guide-block h4 {
+  margin: 0 0 8px;
+  color: #a3b8e0;
+  font-size: 14px;
+}
+
+.ac-landing .ac-guide-block ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.65;
+}
+
+.ac-landing .ac-notif-item {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(163, 184, 224, 0.16);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ac-landing .ac-notif-item strong {
+  font-size: 13.5px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ac-landing .ac-notif-item p {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.ac-landing .ac-notif-item span {
+  font-size: 11px;
+  color: #a3b8e0;
+  white-space: nowrap;
+}
+
+.ac-landing .ac-modal-note {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ac-landing .ac-setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+}
+
+.ac-landing .ac-lang-pair {
+  display: flex;
+  gap: 8px;
+}
+
+.ac-landing .ac-chip-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(163, 184, 224, 0.3);
+  background: transparent;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ac-landing .ac-chip-btn.is-selected {
+  background: #48669E;
+  border-color: #a3b8e0;
+}
+
+.ac-landing .ac-setting-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ac-landing .ac-modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.ac-landing .ac-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ac-landing.ac-ar {
+  font-family: 'Cairo', 'DM Sans', sans-serif;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .ac-landing .ac-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ac-landing .ac-role-grid.two-cols,
+  .ac-landing .ac-map-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-landing .ac-ai-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 820px) {
+  .ac-landing .ac-header {
+    padding-inline: 18px;
+  }
+
   .ac-landing .ac-menu-toggle {
     display: grid;
     margin-inline-start: auto;
@@ -723,17 +1130,15 @@
   .ac-landing .ac-nav {
     display: none;
     position: absolute;
-    inset-inline: 20px;
-    top: 80px;
-    padding: 20px;
+    inset-inline: 18px;
+    top: 84px;
+    padding: 18px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 20px;
     background: #152238;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 8px;
     z-index: 100;
   }
 
@@ -741,42 +1146,81 @@
     display: flex;
   }
 
-  .ac-landing .ac-nav a, .ac-landing .ac-nav button {
+  .ac-landing .ac-nav a,
+  .ac-landing .ac-nav button {
     text-align: start;
-    padding: 12px 15px;
+    padding: 10px 14px;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.05);
-    color: #ffffff;
-  }
-  
-  .ac-landing .ac-nav a:hover, .ac-landing .ac-nav button:hover {
-    background: rgba(255, 255, 255, 0.12);
   }
 
-  .ac-landing .ac-role-grid { grid-template-columns: 1fr; max-width: 500px; }
-  .ac-landing .ac-steps { grid-template-columns: 1fr; gap: 20px; }
-  .ac-landing .ac-step-connector { transform: rotate(90deg); margin: 0; }
-  .ac-landing .ac-benefit-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .ac-landing .ac-footer-main { grid-template-columns: repeat(2, 1fr); }
+  .ac-landing .ac-steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ac-landing .ac-step-connector {
+    transform: rotate(90deg);
+  }
+
+  .ac-landing .ac-footer-main {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@media(max-width: 540px) {
-  .ac-landing .ac-benefit-grid { grid-template-columns: 1fr; }
-  .ac-landing .ac-footer-main { grid-template-columns: 1fr; }
+@media (max-width: 560px) {
+  .ac-landing .ac-feature-grid,
+  .ac-landing .ac-footer-main {
+    grid-template-columns: 1fr;
+  }
 }
-.ac-landing .ac-role-card {
+.ac-landing .ac-role-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 20, 36, 0.25) 0%,
+    rgba(13, 20, 36, 0.55) 55%,
+    rgba(13, 20, 36, 0.92) 100%
+  );
+  z-index: 1;
+  transition: background 0.35s ease;
+}
+
+.ac-landing .ac-role-card:hover .ac-role-card-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 20, 36, 0.58) 0%,
+    rgba(13, 20, 36, 0.88) 45%,
+    rgba(13, 20, 36, 0.97) 100%
+  );
+}
+
+.ac-landing .ac-role-card-inner {
   position: relative;
-  min-height: 360px;
-  padding: 30px;
-  overflow: hidden;
-  border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
 }
 
-.ac-landing .ac-role-card:hover {
-  transform: translateY(-6px);
-  border-color: #a3b8e0;
-  box-shadow: 0 18px 40px rgba(72, 102, 158, 0.5);
+.ac-landing .ac-role-card-details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(14px);
+  transition: max-height 0.45s ease, opacity 0.35s ease, transform 0.35s ease;
+}
+
+.ac-landing .ac-role-card:hover .ac-role-card-details,
+.ac-landing .ac-role-card:focus-within .ac-role-card-details {
+  max-height: 360px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ac-landing .ac-role-card-details .ac-btn {
+  margin-top: 14px;
 }
